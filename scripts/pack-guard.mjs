@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 
 const EXPECTED_PACKAGE_NAME = "@kevlns/figma-to-uprefab";
-const EXPECTED_VERSION = "0.3.1";
+const EXPECTED_VERSION = "1.0.0";
 const EXPECTED_TGZ = `kevlns-figma-to-uprefab-${EXPECTED_VERSION}.tgz`;
 const MANIFEST_PATH = "v-cli.plugin.json";
 const PAYLOAD_PKG_JSON = "unity-package/Packages/com.kevlns.figma-to-uprefab/package.json";
@@ -61,6 +61,7 @@ function validateManifestIdentity() {
   if (manifest.bin !== "figma-to-uprefab") throw new Error("v-cli.plugin.json bin 与预期不符");
   const payload = JSON.parse(readFileSync(PAYLOAD_PKG_JSON, "utf8"));
   if (payload.name !== "com.kevlns.figma-to-uprefab") throw new Error("UPM payload name 与预期不符");
+  if (payload.version !== EXPECTED_VERSION) throw new Error(`UPM payload version 与预期不符：${payload.version}`);
 }
 
 function validateEntries(entries) {

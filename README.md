@@ -1,31 +1,31 @@
 <!-- Copyright © 2026 Vant <sl_kevln@163.com> -->
 
-# Vant Figma 预制体工具
+# Vant · Figma 预制体
 
 `@kevlns/figma-to-uprefab`
 
-## 功能
+## 简介
 
 将 Figma 标记画板导出为源数据和图片，通过 Unity 转换器生成 UGUI 预制体。
 
-## 环境要求
+## 安装
+
+### 环境要求
 
 Node.js 20 及以上、Windows、Unity 2022.3；目标工程需提供 Vant.Framework.dll 中的 Vant.System.UI。
-
-## 安装
 
 ```sh
 npm install -g @kevlns/figma-to-uprefab
 ```
 
-## 快速开始
+## 基本用法
 
 ```sh
 figma-to-uprefab config init --project <工程目录>
 figma-to-uprefab doctor --project <工程目录>
 ```
 
-## 使用说明
+同一入口在 `v-cli` 中对应 `v-cli figma`。例如 `v-cli figma doctor --project <工程目录>`。
 
 ### 工程配置
 
@@ -69,7 +69,9 @@ Node 导出源清单、节点 PNG 和根索引，执行配置与契约校验。U
 
 `doctor` 只读检查环境。安装支持预演、哈希回执、改动检测和失败回滚。路径越界返回 `PAT_TRAVERSAL`；令牌始终脱敏。构建结果以 Unity 退出码和报告 JSON 为准，不能以 Node 构建通过代替 Unity 验证。
 
-## 开发与验证
+## 参考
+
+### 开发与验证
 
 ```sh
 npm ci
@@ -79,10 +81,10 @@ npm run test:package
 
 命令返回、结构校验、模拟测试与外部平台实际运行分别核验。发布版本和依赖以随包 `package.json` 为准。
 
-## 文档
+### 文档
 
 [Agent 调用规范](skills/figma/SKILL.md) · [文档规范](docs/documentation.md) · [Build request/report protocol](docs/build-protocol.md)
 
-## 许可与版权
+## 版权与许可
 
 本工具采用 [LGPLv3 及 Vant 应用开发例外](LICENSE)。Copyright © 2026 Vant <sl_kevln@163.com>。Vant 为工具集品牌；Figma、Unity、Steam、微信及其组件归各自权利人所有，第三方组件适用各自许可。

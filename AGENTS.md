@@ -12,7 +12,7 @@
 
 ## 调用规范
 
-技能正文与 references 独立维护，不从本文件生成运行规范。修改命令时同步机器清单及生成的命令文档。宿主配置和状态使用 VANT_HOME（默认 ~/.vant），项目数据保留在工程 .vant；安装不扫描其他 Agent 目录。外部宿主仅显式适配。
+技能正文与 references 独立维护。修改命令时同步机器清单及使用说明。独立 CLI 的用户配置默认在 `~/.config/figma-to-uprefab/config.json`，可通过 `FIGMA_TO_UPREFAB_CONFIG` 指定；Unity 工程内的安装回执保存在 `Library/figma-to-uprefab/`。外部宿主显式适配。
 
 ## 结果验证
 

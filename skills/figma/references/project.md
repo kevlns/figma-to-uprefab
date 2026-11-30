@@ -29,7 +29,7 @@ export 和 contract 只操作或读取暂存目录；unity install/uninstall 修
 
 ### 工程与错误
 
-构建要求转换器已安装、回执有效且 Unity Editor 未占用工程；显式 --allow-running-editor 才改变占用检查。报告 CFG_*（配置）、SCH_*（结构）、TOK_*（令牌）、PAT_*（路径）、RST_*（Figma 请求）、DSC_*（节点发现）、EXP_*（导出）、LYT_*（布局）、OVL_*（近似配置）、CON_*（契约）、UNI_*（Unity 包）和 BLD_*（构建）错误的原始代码与信息。
+构建要求转换器已安装且可按本机安装回执或当前发布物核对。Unity Editor 占用工程时需先结束占用，显式指定 `--allow-running-editor` 可改变占用检查。报告 CFG_*（配置）、SCH_*（结构）、TOK_*（令牌）、PAT_*（路径）、RST_*（Figma 请求）、DSC_*（节点发现）、EXP_*（导出）、LYT_*（布局）、OVL_*（近似配置）、CON_*（契约）、UNI_*（Unity 包）和 BLD_*（构建）错误的原始代码与信息。
 
 业务图层名称到标识符的 translations 只放在工程配置或示例中，发布默认数据不包含实际业务内容。包提供 Agent 文档和 v-cli.plugin.json，不自动安装其他 Agent 技能。
 

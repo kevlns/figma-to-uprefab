@@ -5,11 +5,11 @@
   "bin": "figma-to-uprefab",
   "description": "将 Figma 标记画板导出为源数据和图片，通过 Unity 转换器生成 UGUI 预制体。",
   "platforms": [
-    "win32"
+    "win32",
+    "darwin"
   ],
   "runtime": {
-    "node": ">=20",
-    "os": "win32"
+    "node": ">=20"
   },
   "environment": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "name": "ProgramFiles / LOCALAPPDATA",
-      "description": "未指定 unity.editorPath 时，通过 Unity Hub 的 Editor/<version>/Editor/Unity.exe 定位编辑器。"
+      "description": "未指定 unity.editorPath 时，通过 Unity Hub 的 Editor/<version>/Editor/Unity.exe 定位编辑器。 macOS 支持 Unity.app，可通过 UNITY_EDITORS_ROOT 指定 Hub 安装目录。"
     }
   ],
   "agent": {

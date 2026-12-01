@@ -134,7 +134,7 @@ export const errors = {
   },
 
   unityUnsupportedPlatform(): CliError {
-    return new CliError("UNI_PLATFORM_UNSUPPORTED", "Unity install/status/build is only supported on win32 in this milestone.");
+    return new CliError("UNI_PLATFORM_UNSUPPORTED", "Unity install/status/build requires Windows or macOS.");
   },
 
   buildFailed(details: string): CliError {

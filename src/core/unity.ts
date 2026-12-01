@@ -13,7 +13,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { errors } from "./errors.js";
 
-const HUB_ROOT_CANDIDATES = [
+const HUB_ROOT_CANDIDATES = process.platform === "darwin" ? [process.env.UNITY_EDITORS_ROOT, "/Applications/Unity/Hub/Editor"].filter((p): p is string => Boolean(p)) : [
   process.env.ProgramFiles ? join(process.env.ProgramFiles, "Unity", "Hub", "Editor") : undefined,
   process.env["ProgramFiles(x86)"] ? join(process.env["ProgramFiles(x86)"], "Unity", "Hub", "Editor") : undefined,
   join(process.env.LOCALAPPDATA ?? "", "Programs", "Unity", "Hub", "Editor"),
@@ -32,7 +32,7 @@ export function projectVersionOf(projectPath: string): string | undefined {
 /** Resolve an explicit editor path, or discover via Hub + ProjectVersion. */
 export function resolveEditorPath(projectPath: string, editorPath?: string): string {
   if (editorPath) {
-    return editorPath;
+    return process.platform === "darwin" && editorPath.endsWith(".app") ? join(editorPath,"Contents/MacOS/Unity") : editorPath;
   }
 
   const version = projectVersionOf(projectPath);
@@ -41,7 +41,7 @@ export function resolveEditorPath(projectPath: string, editorPath?: string): str
   }
 
   for (const hubRoot of HUB_ROOT_CANDIDATES) {
-    const candidate = join(hubRoot, version, "Editor", "Unity.exe");
+    const candidate = join(hubRoot, version, process.platform === "darwin" ? "Unity.app/Contents/MacOS/Unity" : "Editor/Unity.exe");
     if (existsSync(candidate)) {
       return candidate;
     }
@@ -60,6 +60,16 @@ export interface UnityProcessInfo {
  * A failed query is reported as `queryFailed` rather than fatal.
  */
 export function runningUnityProcesses(): { processes: UnityProcessInfo[]; queryFailed: boolean } {
+  if (process.platform === "darwin") {
+    try {
+      const rows = execFileSync("/bin/ps", ["-axww", "-o", "pid=,ucomm="], {encoding:"utf8", timeout:10000});
+      const processes = rows.split("\n").flatMap(line => {
+        const match = /^\s*(\d+)\s+(Unity)$/.exec(line);
+        return match ? [{id:Number(match[1]), name:"Unity"}] : [];
+      });
+      return {processes, queryFailed:false};
+    } catch { return {processes:[], queryFailed:true}; }
+  }
   if (process.platform !== "win32") {
     return { processes: [], queryFailed: false };
   }
@@ -184,7 +194,7 @@ export async function invokeUnityBatch(options: BatchInvokeOptions): Promise<Bat
 
     child.on("close", (code) => {
       clearTimeout(timer);
-      resolve({ exitCode: code ?? 0, timedOut: false, stdout, stderr });
+      resolve({ exitCode: code ?? (process.platform === "darwin" ? -1 : 0), timedOut: false, stdout, stderr });
     });
   });
 }

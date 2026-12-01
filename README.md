@@ -12,7 +12,7 @@
 
 ### 环境要求
 
-Node.js 20 及以上、Windows、Unity 2022.3；目标工程需提供 Vant.Framework.dll 中的 Vant.System.UI。
+Node.js 20 及以上、Windows 或 macOS、Unity 2022.3；目标工程需提供 Vant.Framework.dll 中的 Vant.System.UI。macOS 的 Unity 转换可指定 Hub 安装的 Unity.app；Windows 使用对应版本的 Unity.exe。
 
 ```sh
 npm install -g @kevlns/figma-to-uprefab

@@ -27,6 +27,8 @@ export 和 contract 只操作或读取暂存目录；unity install/uninstall 修
 
 配置为 ~/.config/figma-to-uprefab/config.json，可通过 FIGMA_TO_UPREFAB_CONFIG 指定。projects 以规范化工程绝对路径为键。FIGMA_ACCESS_TOKEN 优先于配置中的 figmaAccessToken；凭据不进入版本库、source、IR、PNG、报告或 resolved-config.json，日志必须脱敏。uiSystem 使用 UGUI，其他值返回 CFG_UISYSTEM_UNSUPPORTED。
 
+将 `unity.editorPath` 设为当前工程对应版本的编辑器路径。Windows 使用 `Unity.exe`，macOS 可使用 `Unity.app` 或其 `Contents/MacOS/Unity`。留空时按工程版本从 Hub 安装目录发现，macOS 可通过 `UNITY_EDITORS_ROOT` 指定自定义目录。
+
 ### 工程与错误
 
 构建要求转换器已安装且可按本机安装回执或当前发布物核对。Unity Editor 占用工程时需先结束占用，显式指定 `--allow-running-editor` 可改变占用检查。报告 CFG_*（配置）、SCH_*（结构）、TOK_*（令牌）、PAT_*（路径）、RST_*（Figma 请求）、DSC_*（节点发现）、EXP_*（导出）、LYT_*（布局）、OVL_*（近似配置）、CON_*（契约）、UNI_*（Unity 包）和 BLD_*（构建）错误的原始代码与信息。

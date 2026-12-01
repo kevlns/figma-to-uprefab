@@ -12,7 +12,7 @@
 
 ### 环境要求
 
-Node.js 20 及以上、Windows 或 macOS、Unity 2022.3；目标工程需提供 Vant.Framework.dll 中的 Vant.System.UI。macOS 的 Unity 转换可指定 Hub 安装的 Unity.app；Windows 使用对应版本的 Unity.exe。
+需要 Node.js 20 及以上、Windows 或 macOS 和 Unity 2022.3。目标工程需提供 `Vant.Framework.dll` 中的 `Vant.System.UI`。
 
 ```sh
 npm install -g @kevlns/figma-to-uprefab
@@ -36,6 +36,8 @@ figma-to-uprefab doctor --project <工程目录>
 ```
 
 界面系统使用 `UGUI`。其他值返回 `CFG_UISYSTEM_UNSUPPORTED`。完整字段见 `schemas/user-config.schema.json`。
+
+`unity.editorPath` 在 Windows 接受 `Unity.exe`，在 macOS 接受 `Unity.app` 或包内的 `Contents/MacOS/Unity`。留空时，工具按项目的 Unity 版本在 Hub 安装目录查找。macOS 自定义 Hub 安装根目录用 `UNITY_EDITORS_ROOT` 指定。
 
 ### 导出与构建
 

@@ -22,7 +22,11 @@
     },
     {
       "name": "ProgramFiles / LOCALAPPDATA",
-      "description": "未指定 unity.editorPath 时，通过 Unity Hub 的 Editor/<version>/Editor/Unity.exe 定位编辑器。 macOS 支持 Unity.app，可通过 UNITY_EDITORS_ROOT 指定 Hub 安装目录。"
+      "description": "Windows 未指定 unity.editorPath 时，通过 Unity Hub 的 Editor/<version>/Editor/Unity.exe 定位编辑器。"
+    },
+    {
+      "name": "UNITY_EDITORS_ROOT",
+      "description": "在 macOS 指定自定义 Unity Hub Editor 安装根目录，内含各版本的 Unity.app。"
     }
   ],
   "agent": {
